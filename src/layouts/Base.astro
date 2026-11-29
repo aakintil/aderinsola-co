@@ -10,12 +10,12 @@ interface Props {
   /** Page title. The site name is appended. Omit on the home page. */
   title?: string | undefined;
   description?: string | undefined;
-  /** Social preview image, a key in src/assets/img. Photos only, never text set in GT Flexa. */
+  /** Social preview image, a key in src/assets/img. Photos, or og/ cards set in Plus Jakarta; never GT Flexa. */
   ogImage?: string | undefined;
   noindex?: boolean | undefined;
 }
 
-const { title, description = site.description, ogImage = 'sio/field-1.webp', noindex = false } = Astro.props;
+const { title, description = site.description, ogImage = 'og/home.png', noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 const desc = stripDrafts(description);
@@ -30,6 +30,32 @@ const og = await getImage({
   quality: 82,
 });
 const ogUrl = new URL(og.src, Astro.site);
+
+// Who the site is about, for search engines: the home page says it once.
+const isHome = Astro.url.pathname === '/';
+const xHandle = '@' + (site.social.find((s) => s.label === 'X')?.href.split('/').pop() ?? '');
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${Astro.site}#website`,
+      url: `${Astro.site}`,
+      name: site.name,
+      alternateName: site.fullName,
+    },
+    {
+      '@type': 'Person',
+      '@id': `${Astro.site}#person`,
+      name: site.fullName,
+      alternateName: site.name,
+      jobTitle: site.role,
+      url: `${Astro.site}`,
+      sameAs: site.social.map((s) => s.href),
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Carnegie Mellon University' },
+    },
+  ],
+});
 
 const hasFlexa = import.meta.env.HAS_FLEXA;
 // The display font variable only exists when GT Flexa was present at build time.
@@ -65,7 +91,11 @@ const speculation = JSON.stringify({
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={xHandle} />
+    <meta name="twitter:creator" content={xHandle} />
+    {isHome && <script type="application/ld+json" set:html={schema} />}
 
     <!-- Motion gate: entrances run only when motion is allowed and this is not a back/forward visit. -->
     <script is:inline>
