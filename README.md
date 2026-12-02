@@ -1,6 +1,6 @@
 # aderinsola.co
 
-Portfolio of Ade Akintilo, Lead Product Designer. Built with Astro, TypeScript and plain CSS.
+Portfolio of Aderinsola Akintilo, Lead Product Designer. Built with Astro, TypeScript and plain CSS.
 The site is part of the work, so the code aims for the same care as the design: fast, accessible,
 and easy to read.
 

@@ -111,6 +111,18 @@ button {
   font-weight: 400;
   color: var(--muted);
 }
+/* The full name and the role don't fit one line on phones: the role takes its own line, without the slash */
+@media (max-width: 480px) {
+  .crumb {
+    line-height: 1.25;
+  }
+  .crumb > span {
+    display: block;
+  }
+  .crumb .slash {
+    display: none;
+  }
+}
 
 .statement {
   margin: 0 0 10px;

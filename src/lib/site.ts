@@ -1,7 +1,7 @@
 export const site = {
-  name: 'Ade Akintilo',
-  /** Full name, for search engines. */
-  fullName: 'Aderinsola Akintilo',
+  name: 'Aderinsola Akintilo',
+  /** The short name people use, for search engines. */
+  nickname: 'Ade Akintilo',
   role: 'Lead Product Designer',
   description: 'A lead product designer who turns complex systems into products people use.',
   // Leave empty until confirmed. Empty values render as drafts (hidden in production).
