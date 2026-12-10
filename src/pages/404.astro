@@ -19,6 +19,12 @@ import { site } from '../lib/site';
   .top {
     padding-top: 44px;
   }
+  /* Phones: the same space above the name as at the sides */
+  @media (max-width: 720px) {
+    .top {
+      padding-top: var(--gutter-l);
+    }
+  }
   main {
     display: flex;
     flex-direction: column;

@@ -109,6 +109,13 @@ const { links, class: className } = Astro.props;
     padding-bottom: 60px;
     container-type: inline-size;
   }
+  /* Phones: the links' 44px tap area already adds about 12px under the text, so 12px more
+     makes the space below the last line match the 24px at the sides */
+  @media (max-width: 720px) {
+    .foot {
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+  }
   /* Ink block, paper text: the site's own voice. Color on this site belongs to the projects. */
   .hello {
     --fg: var(--ink-block-fg);
