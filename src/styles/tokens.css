@@ -79,8 +79,10 @@
   --col: 492px;
   --wide: 1240px;
   --hero-max: 1440px; /* full-bleed heroes stop growing here */
-  --gutter-l: max(24px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(24px, env(safe-area-inset-right, 0px));
+  /* One page margin for the sides, the top above the name and the bottom below the footer links */
+  --page-margin: 44px;
+  --gutter-l: max(var(--page-margin), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--page-margin), env(safe-area-inset-right, 0px));
   --bleed-l: max(12px, env(safe-area-inset-left, 0px));
   --bleed-r: max(12px, env(safe-area-inset-right, 0px));
   /* Spacing by relationship (Gestalt proximity): the more related two things are,
@@ -106,6 +108,7 @@
 
 @media (max-width: 720px) {
   :root {
+    --page-margin: 24px;
     --gap-related: 40px;
     --gap-section: 88px;
   }

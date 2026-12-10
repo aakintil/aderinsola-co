@@ -86,11 +86,11 @@ button {
   padding-right: var(--gutter-r);
 }
 .col {
-  max-width: calc(var(--col) + 48px);
+  max-width: calc(var(--col) + var(--gutter-l) + var(--gutter-r));
   margin-inline: auto;
 }
 .wide {
-  max-width: var(--wide);
+  max-width: calc(var(--wide) - 48px + var(--gutter-l) + var(--gutter-r));
   margin-inline: auto;
 }
 .bleed {

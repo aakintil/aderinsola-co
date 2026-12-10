@@ -106,15 +106,10 @@ const { links, class: className } = Astro.props;
     flex-direction: column;
     gap: calc(var(--gap-related) / 2);
     margin-top: calc(var(--gap-section) / 2);
-    padding-bottom: 60px;
+    /* The links' 44px tap area already adds about 12px under the text, so this makes
+       the space below the last line match the page margin at the sides */
+    padding-bottom: calc(var(--page-margin) - 12px + env(safe-area-inset-bottom, 0px));
     container-type: inline-size;
-  }
-  /* Phones: the links' 44px tap area already adds about 12px under the text, so 12px more
-     makes the space below the last line match the 24px at the sides */
-  @media (max-width: 720px) {
-    .foot {
-      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    }
   }
   /* Ink block, paper text: the site's own voice. Color on this site belongs to the projects. */
   .hello {
