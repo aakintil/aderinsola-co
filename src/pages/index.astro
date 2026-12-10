@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import WorkIndex from '../components/WorkIndex.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import Draft from '../components/Draft.astro';
 import { getCollection } from 'astro:content';
 import { getProjects } from '../lib/projects';
 import { SHOW_DRAFTS } from '../lib/drafts';
@@ -37,35 +36,39 @@ const colleagues = [
 ---
 
 <Base description="Aderinsola (Ade) Akintilo is a lead product designer who turns complex systems into products people use, for The Switch Is On, Sorcero, Cigna and Nike.">
-  <header class="gutter col top">
+  <header class="gutter col top home-w">
     <a class="crumb" href="/" aria-current="page" data-enter>{site.name} <span><span class="slash">/ </span>{site.role}</span></a>
   </header>
 
   <main id="main">
+    <div class="gutter col hero home-w">
+      <h1
+        class="statement"
+        data-enter
+        style="--d:80"
+        set:html={site.description.replace('0-to-1', '<span class="nowrap">0-to-1</span>')}
+      />
+      <div class="side">
+        <p class="creds" data-enter style="--d:160">CMU HCI · Nike · Cigna · Gokada · Sorcero · BDC</p>
+        <p class="avail" data-enter style="--d:200">
+          <span class="dot" aria-hidden="true"></span>Open to Lead and Staff product design roles, remote in the US.
+        </p>
+        <ul class="ctas" data-enter style="--d:240">
+          <li><a class="btn primary" href={`mailto:${site.email}`}>Email me</a></li>
+          <li><a class="btn" href={site.resume}>Resume (PDF)</a></li>
+          <li><a class="btn" href={site.social[0].href}>LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
     <WorkIndex projects={projects} archive={archive} />
 
     <div class="gutter col intro">
-      <div class="prose">
-        <h1 class="statement" data-enter style="--d:520">{site.description}</h1>
-        <p>Most recently I led design for every digital product at The Switch Is On, a home electrification program.</p>
-        <p>
-          Previously, AI for life sciences at Sorcero, research tools at Nike, healthcare at Cigna, and CPO at Gokada in
-          Lagos. HCI at Carnegie Mellon.
-        </p>
-        {
-          site.email ? (
-            <p>
-              If you’d like to talk, <a href={`mailto:${site.email}`}>send me an email</a>.
-            </p>
-          ) : (
-            <Draft block>
-              <p>
-                I’d love to say hello, so <a href="#">send me an email</a>. [Add the address in src/lib/site.ts]
-              </p>
-            </Draft>
-          )
-        }
-      </div>
+      <p class="pitch">
+        I’ve designed for pharma AI, home electrification, healthcare and mobility in Lagos, translating dense technical
+        problems into products teams can ship and leaders can fund. Most recently I led design at The Switch Is On. Now I
+        design and build AI products in code.
+      </p>
 
       <section class="say" aria-labelledby="say">
         <h2 class="eyebrow quiet" id="say">What colleagues say</h2>
@@ -96,11 +99,125 @@ const colleagues = [
   .top {
     padding-top: 44px;
   }
-  .intro {
-    padding-top: var(--gap-section);
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+  }
+  .statement :global(.nowrap) {
+    white-space: nowrap;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Desktop: headline on the left, the rest on the right, as wide as the work stage below */
+  @media (min-width: 900px) {
+    .home-w {
+      max-width: calc(1200px + 48px);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 64px;
+      align-items: start;
+      padding-top: 56px;
+    }
+    .hero .statement {
+      margin: 0;
+    }
+    /* The short lines sit level with the bottom of the headline */
+    .side {
+      align-self: end;
+    }
+  }
+  .hero p {
+    margin: 0;
   }
   .statement {
-    margin-bottom: 4px;
+    margin-bottom: 16px;
+  }
+  .pitch {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--fg-2);
+    text-wrap: pretty;
+  }
+  .hero .creds {
+    margin-top: 4px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    color: var(--fg);
+  }
+  .hero .avail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20b774;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--fg);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--fg);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn:hover,
+  .btn.primary {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn.primary:hover {
+    background: var(--fg-2);
+    border-color: var(--fg-2);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    .hero .statement {
+      font-size: 22px;
+    }
+  }
+  @media (max-width: 420px) {
+    .ctas {
+      gap: 8px;
+    }
+    .btn {
+      padding: 0 14px;
+      font-size: 14px;
+    }
+  }
+  .intro {
+    padding-top: var(--gap-section);
   }
   .say {
     display: flex;

@@ -3,7 +3,7 @@ export const site = {
   /** The short name people use, for search engines. */
   nickname: 'Ade Akintilo',
   role: 'Lead Product Designer',
-  description: 'A lead product designer who turns complex systems into products people use.',
+  description: 'A lead product designer who turns complex systems into 0-to-1 products people use.',
   // Leave empty until confirmed. Empty values render as drafts (hidden in production).
   email: 'aderinsola.akintilo@gmail.com',
   resume: '/Aderinsola-Akintilo-Resume.pdf',
