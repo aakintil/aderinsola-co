@@ -51,7 +51,9 @@ const colleagues = [
       <div class="side">
         <p class="creds" data-enter style="--d:160">CMU HCI · Nike · Cigna · Gokada · Sorcero · BDC</p>
         <p class="avail" data-enter style="--d:200">
-          <span class="dot" aria-hidden="true"></span>Open to Lead and Staff product design roles, remote in the US.
+          <span class="dot" aria-hidden="true"></span>
+          <span class="long">Open to Lead and Staff product design roles, remote in the US.</span>
+          <span class="short">Open to Lead and Staff roles, remote in the US.</span>
         </p>
         <ul class="ctas" data-enter style="--d:240">
           <li><a class="btn primary" href={`mailto:${site.email}`}>Email me</a></li>
@@ -168,6 +170,21 @@ const colleagues = [
     margin-top: 8px;
     font-size: 14px;
     color: var(--muted);
+  }
+  /* Phones get a shorter line so it fits on one row */
+  .avail .short {
+    display: none;
+  }
+  @media (max-width: 480px) {
+    .hero .avail {
+      font-size: 13px;
+    }
+    .avail .long {
+      display: none;
+    }
+    .avail .short {
+      display: inline;
+    }
   }
   .dot {
     flex: none;
